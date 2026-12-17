@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data (PDFs, generated data, uploads) - never pushed
+data/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Logs and OS / editor files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
