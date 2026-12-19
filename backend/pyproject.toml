@@ -1,0 +1,76 @@
+# this file is the project's ID card : name , packages , tool settings 
+
+[project]
+name = "letterledger"
+version = "0.1.0"
+description = "Letter & Ledger: an AI assistant for compliance analysts"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "asyncpg>=0.32.0",
+    "fastapi>=0.168.3",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/letterledger"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/letterledger"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
+
+[tool.importlinter]
+root_package = "letterledger"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers: api -> application -> domain"
+type = "layers"
+layers = [
+    "letterledger.api",
+    "letterledger.application",
+    "letterledger.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain depends on nothing"
+type = "forbidden"
+source_modules = ["letterledger.domain"]
+forbidden_modules = [
+    "letterledger.api",
+    "letterledger.application",
+    "letterledger.infrastructure",
+    "fastapi",
+    "sqlalchemy",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "import-linter>=2.18",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
